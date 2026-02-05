@@ -1,0 +1,27 @@
+[Unit]
+Description=Oujili - msfast-nostalgia (Spring Boot)
+After=network.target
+
+[Service]
+Type=simple
+User=oujili
+Group=oujili
+WorkingDirectory=/opt/oujili
+
+# 建议将 jar 与外置配置放到 /opt/oujili 下：
+#   /opt/oujili/msfast-nostalgia.jar
+#   /opt/oujili/config/application.yml
+ExecStart=/usr/bin/java -Dfile.encoding=utf-8 -jar /opt/oujili/msfast-nostalgia.jar --spring.config.additional-location=file:/opt/oujili/config/
+Restart=always
+RestartSec=5
+
+# 日志（也可使用 journald 默认方式）
+StandardOutput=journal
+StandardError=journal
+
+# 资源限制（按需调整）
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+

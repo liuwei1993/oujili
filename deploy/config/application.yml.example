@@ -1,0 +1,52 @@
+# msfast-nostalgia 外置配置示例
+# 用法：
+#   cp deploy/config/application.yml.example deploy/config/application.yml
+#   然后用 scripts/server-run-local.sh 启动（会加载 deploy/config/application.yml）
+
+server:
+  port: 8088
+
+spring:
+  datasource:
+    druid:
+      url: jdbc:mysql://127.0.0.1:3306/msfast_nostalgia?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+      username: root
+      password: 123456
+  redis:
+    open: true
+    database: 0
+    host: 127.0.0.1
+    port: 6379
+    password: 123456
+
+# MinIO（对象存储）
+minio:
+  endpoint: http://127.0.0.1:9000
+  accesskey: minioadmin
+  secretKey: 12345678
+  bucketName: oujili
+  # 对外访问域名（按你的 Nginx/域名改）
+  url: http://127.0.0.1:9000
+
+wxmfast:
+  config:
+    file:
+      # 静态资源目录（upload/）
+      static-path: /opt/oujili/upload
+    websocket:
+      port: 8089
+    common:
+      enable-swagger: true
+    auth:
+      # 生产务必更换并妥善保管
+      secret: change-me
+      sm4-key: change-me-16-bytes
+      wxapplet:
+        appId: change-me
+        secret: change-me
+    pay:
+      wxapplet:
+        mchid: change-me
+        key: change-me
+        notify-url: http://127.0.0.1:8088/wxPay/wxApplet/notifyUrl
+
